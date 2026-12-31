@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Compass, Globe, Share2, Mail, ShieldCheck, Heart, Database } from 'lucide-react'
-import { SITE_NAME } from '../../lib/constants'
 import DataAttributionModal from '../geo/DataAttributionModal'
+
+const CURRENT_YEAR = new Date().getFullYear()
 
 const footerLinks = {
   Discovery: [
@@ -30,7 +31,7 @@ export default function Footer() {
   const [showAttributionModal, setShowAttributionModal] = useState(false)
 
   return (
-    <footer className="bg-[#070B14] text-[#F5F7FB] border-t border-white/10 relative overflow-hidden">
+    <footer className="bg-[#030712] text-white border-t border-[#38BDF8]/15 relative overflow-hidden">
       <div className="absolute inset-0 carto-grid opacity-15 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -128,7 +129,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#9BA9BD]">
-          <p>© {new Date().getFullYear()} TRAVELMIND AI. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} TRAVELMIND AI. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <button
               type="button"

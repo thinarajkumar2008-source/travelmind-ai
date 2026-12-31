@@ -13,10 +13,10 @@ export default function DestinationsSection() {
   const remaining = POPULAR_DESTINATIONS.slice(3) // Ooty, Goa, Jaipur, Alps, Amalfi
 
   return (
-    <section id="destinations" className="py-28 bg-[#070B14] relative overflow-hidden border-t border-white/5">
+    <section id="destinations" className="py-24 lg:py-28 bg-[#030712] relative overflow-hidden border-t border-white/5">
       {/* Background cartographic lines */}
       <div className="absolute inset-0 carto-grid opacity-20 pointer-events-none" />
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#42E8D8]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#2563EB]/10 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -26,32 +26,33 @@ export default function DestinationsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
         >
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B1424] border border-[#42E8D8]/30 text-[#42E8D8] text-xs font-mono mb-4 shadow-sm">
-              <Compass className="w-3.5 h-3.5 text-[#42E8D8]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#07111F] border border-[#38BDF8]/30 text-[#38BDF8] text-xs font-mono mb-4 shadow-sm">
+              <Compass className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span>CURATED ATLAS · VOLUME 01</span>
             </div>
             {/* Required Section Title */}
-            <h2 className="text-3xl sm:text-5xl font-black text-[#F5F7FB] font-display tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-black text-white font-display tracking-tight leading-tight">
               The World Is Full of{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#42E8D8] via-[#8AF7EF] to-[#FFB86B]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#06B6D4] to-[#2563EB]">
                 Hidden Stories
               </span>
               .
             </h2>
-            <p className="text-[#9BA9BD] text-base mt-3 max-w-2xl leading-relaxed">
-              Every travel clip captures a unique slice of geography, culture, and architecture. Explore places identified by our AI intelligence.
+            <p className="text-[#94A3B8] text-base mt-3 max-w-2xl leading-relaxed">
+              Every travel clip captures a unique slice of geography, culture, and architecture. Explore places from our global catalog.
             </p>
           </div>
 
           <button
+            type="button"
             onClick={() => navigate('/explore-map')}
-            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#42E8D8] hover:text-[#8AF7EF] transition-colors cursor-pointer"
+            className="btn-secondary group px-5 py-2.5 text-xs font-mono uppercase tracking-wider cursor-pointer"
           >
             <span>View All on Digital Atlas</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 text-[#38BDF8] group-hover:translate-x-1 transition-transform" />
           </button>
         </motion.div>
 

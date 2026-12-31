@@ -1,6 +1,8 @@
 import React from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import PageTransition from './components/ui/PageTransition'
 
 // Public Pages
 import HomePage from './pages/HomePage'
@@ -51,10 +53,12 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   return <>{children}</>
 }
 
-export default function App() {
+function AppRoutes() {
+  const location = useLocation()
+
   return (
-    <AuthProvider>
-      <Routes>
+    <PageTransition routeKey={location.pathname}>
+      <Routes location={location}>
         {/* Public Routes */}
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -80,6 +84,16 @@ export default function App() {
         {/* Catch-all redirect to Home */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </AuthProvider>
+    </PageTransition>
+  )
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </MotionConfig>
   )
 }

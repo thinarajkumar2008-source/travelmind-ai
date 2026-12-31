@@ -2,35 +2,44 @@
 @import 'leaflet/dist/leaflet.css';
 
 @theme {
-  /* Signature Brand Palette */
-  --color-midnight-ink: #070B14;
-  --color-deep-ocean: #0B1424;
-  --color-midnight-blue: #101D32;
-  --color-electric-turquoise: #42E8D8;
-  --color-ice-cyan: #8AF7EF;
-  --color-sunset-amber: #FFB86B;
-  --color-soft-white: #F5F7FB;
-  --color-muted-silver: #9BA9BD;
+  /* Phase 2 Futuristic AI Travel Palette */
+  --color-dark-bg: #030712;
+  --color-deep-navy: #07111F;
+  --color-royal-blue: #2563EB;
+  --color-electric-blue: #38BDF8;
+  --color-cyan-accent: #06B6D4;
+  --color-pure-white: #FFFFFF;
+  --color-muted-text: #94A3B8;
 
-  /* Preserved Navy & Teal Scales */
-  --color-navy-950: #070B14;
-  --color-navy-900: #0B1424;
-  --color-navy-800: #101D32;
-  --color-navy-700: #1C2D4A;
-  --color-navy-600: #2E466F;
-  --color-navy-500: #4B6B9E;
-  --color-navy-400: #9BA9BD;
+  /* Updated Surface & Accent Scales (preserves existing class compatibility) */
+  --color-navy-950: #030712;
+  --color-navy-900: #07111F;
+  --color-navy-800: #0C1B33;
+  --color-navy-700: #162B4D;
+  --color-navy-600: #234070;
+  --color-navy-500: #3B5F99;
+  --color-navy-400: #94A3B8;
   --color-navy-300: #CBD5E1;
   --color-navy-200: #E2E8F0;
   --color-navy-100: #F1F5F9;
 
-  --color-teal-600: #25C2B4;
-  --color-teal-500: #42E8D8;
-  --color-teal-400: #8AF7EF;
-  --color-teal-300: #B7FAF5;
+  --color-teal-600: #0891B2;
+  --color-teal-500: #06B6D4;
+  --color-teal-400: #38BDF8;
+  --color-teal-300: #7DD3FC;
 
-  --color-coral-500: #FFB86B;
-  --color-coral-400: #FFCA8A;
+  --color-coral-500: #F59E0B;
+  --color-coral-400: #FBBF24;
+
+  /* Backwards-compatible aliases mapped to new palette */
+  --color-midnight-ink: #030712;
+  --color-deep-ocean: #07111F;
+  --color-midnight-blue: #0C1B33;
+  --color-electric-turquoise: #38BDF8;
+  --color-ice-cyan: #7DD3FC;
+  --color-sunset-amber: #F59E0B;
+  --color-soft-white: #FFFFFF;
+  --color-muted-silver: #94A3B8;
 
   --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Outfit', 'Inter', sans-serif;
@@ -41,46 +50,177 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #070B14;
-    color: #F5F7FB;
+    background-color: #030712;
+    color: #FFFFFF;
   }
 
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #070B14;
-    color: #F5F7FB;
+    background-color: #030712;
+    color: #FFFFFF;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.3);
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 2px;
   }
 }
 
-/* Cartographic Grid & Line Textures */
+/* Cartographic Grid & Ambient Blue Depth */
 .carto-grid {
-  background-image: 
-    linear-gradient(to right, rgba(66, 232, 216, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(66, 232, 216, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .carto-lines {
-  background-image: radial-gradient(circle at 50% 50%, rgba(66, 232, 216, 0.08) 0%, transparent 60%);
+  background-image: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.14) 0%, transparent 65%);
 }
 
-/* Glassmorphism Classes */
+/* Glassmorphism Surfaces */
 .glass-panel {
-  background: rgba(11, 20, 36, 0.75);
+  background: rgba(7, 17, 31, 0.72);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
 }
 
 .glass-panel-glow {
-  background: rgba(16, 29, 50, 0.85);
+  background: rgba(7, 17, 31, 0.82);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(66, 232, 216, 0.2);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(66, 232, 216, 0.05);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(37, 99, 235, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(56, 189, 248, 0.12);
+}
+
+/* Consistent Button & Input Primitives */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.32), 0 0 18px rgba(6, 182, 212, 0.16);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.42), 0 0 24px rgba(56, 189, 248, 0.28);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #FFFFFF;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.45);
+  transform: translateY(-1px);
+}
+
+.input-field {
+  width: 100%;
+  border-radius: 0.875rem;
+  background-color: rgba(3, 7, 18, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #FFFFFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: rgba(148, 163, 184, 0.6);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+  background-color: #030712;
+}
+
+/* Shimmer Loading Skeleton */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 27, 51, 0.65) 25%,
+    rgba(37, 99, 235, 0.18) 50%,
+    rgba(12, 27, 51, 0.65) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #162B4D;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
 }
 
 /* Brand Logo Proportional Utility */
@@ -89,4 +229,48 @@
   width: auto;
   object-fit: contain;
   display: block;
+}
+
+/* Accessibility: Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .skeleton-shimmer {
+    animation: none;
+  }
+}
+
+/* Clean Print / PDF Export Styling */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-surface {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+
+  .print-surface * {
+    color: #0F172A !important;
+  }
 }
